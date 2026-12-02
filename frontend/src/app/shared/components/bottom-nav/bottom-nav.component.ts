@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   LucideBell,
@@ -17,6 +17,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 @Component({
   selector: 'app-bottom-nav',
   imports: [RouterLink, RouterLinkActive, TranslatePipe, LucideHouse, LucideCompass, LucideBell, LucideUser, LucidePlus, LucideUsers, LucideChartColumn],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <nav
       class="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-bg/90 pb-safe backdrop-blur-md md:hidden"

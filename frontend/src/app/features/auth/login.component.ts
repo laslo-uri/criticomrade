@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
@@ -17,6 +17,7 @@ export function safeReturnUrl(value: string | null): string {
 @Component({
   selector: 'app-login',
   imports: [FormsModule, RouterLink, TranslatePipe, PasswordFieldComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <h1 class="page-title">{{ 'auth.login.title' | translate }}</h1>
     <p class="page-subtitle">{{ 'auth.login.subtitle' | translate }}</p>

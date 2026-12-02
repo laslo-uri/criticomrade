@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
@@ -36,6 +36,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
     LogoComponent,
     AvatarComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="sticky top-0 z-40 border-b border-border/70 bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/75">
       <div class="mx-auto flex h-16 max-w-page items-center gap-3 px-4 lg:px-6">
@@ -111,7 +112,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
                 [attr.aria-label]="'nav.accountMenu' | translate"
                 (click)="menuOpen.set(!menuOpen())"
               >
-                <app-avatar [name]="auth.currentUser()?.username" [url]="auth.currentUser()?.avatarUrl" [size]="36" />
+                <app-avatar [name]="$safeNavigationMigration(auth.currentUser()?.username)" [url]="$safeNavigationMigration(auth.currentUser()?.avatarUrl)" [size]="36" />
               </button>
               @if (menuOpen()) {
                 <div class="motion-pop absolute right-0 mt-2 w-60 overflow-hidden rounded-panel border border-border bg-surface py-1.5 shadow-lift">
@@ -119,7 +120,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
                     <p class="truncate font-semibold">{{ auth.currentUser()?.fullName || auth.currentUser()?.username }}</p>
                     <p class="truncate text-sm text-muted">&#64;{{ auth.currentUser()?.username }}</p>
                   </div>
-                  <a [routerLink]="['/profile', auth.currentUser()?.username]" class="menu-item" (click)="menuOpen.set(false)">
+                  <a [routerLink]="['/profile', $safeNavigationMigration(auth.currentUser()?.username)]" class="menu-item" (click)="menuOpen.set(false)">
                     <svg lucideUser [size]="17" /> {{ 'nav.profile' | translate }}
                   </a>
                   <a routerLink="/settings" class="menu-item" (click)="menuOpen.set(false)">

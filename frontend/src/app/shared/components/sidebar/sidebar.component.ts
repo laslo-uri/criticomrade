@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   LucideBell,
@@ -46,6 +46,7 @@ interface NavItem {
     LucideUsers,
     LucidePenLine,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <nav class="sticky top-16 flex max-h-[calc(100dvh-4rem)] flex-col gap-0.5 overflow-y-auto py-6 pr-3" [attr.aria-label]="'nav.menu' | translate">
       @if (auth.isLoggedIn()) {

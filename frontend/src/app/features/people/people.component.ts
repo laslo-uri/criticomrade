@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -18,6 +18,7 @@ import { errorMessage } from '../../core/utils/http-error';
 @Component({
   selector: 'app-people',
   imports: [FormsModule, RouterLink, TranslatePipe, UserRowComponent, EmptyStateComponent, LucideSearch, LucideUserPlus, LucideUserCheck, LucideUsers, LucideClock],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>

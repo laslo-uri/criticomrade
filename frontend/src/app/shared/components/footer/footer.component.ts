@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 import { LOCALES, Locale, TranslationService } from '../../../core/services/translation.service';
@@ -11,6 +11,7 @@ import { APP_INFO } from '../../../core/constants/app-info';
 @Component({
   selector: 'app-footer',
   imports: [RouterLink, TranslatePipe, AboutModalComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <footer class="border-t border-border/70 pt-6 text-[13px] text-muted">
       <div class="flex flex-wrap items-center gap-x-5 gap-y-3">

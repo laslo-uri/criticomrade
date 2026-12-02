@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { LucideStar } from '@lucide/angular';
 
 /**
@@ -56,6 +56,7 @@ import { LucideStar } from '@lucide/angular';
       </div>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: { class: 'inline-flex' },
 })
 export class StarRatingComponent {

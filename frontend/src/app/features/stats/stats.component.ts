@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { StatsService } from '../../core/services/stats.service';
@@ -15,6 +15,7 @@ const TYPE_COLORS: Record<string, string> = { FILM: 'bg-accent', SHOW: 'bg-brass
 @Component({
   selector: 'app-stats',
   imports: [TranslatePipe, TasteProfileComponent, RouterLink, DecimalPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>

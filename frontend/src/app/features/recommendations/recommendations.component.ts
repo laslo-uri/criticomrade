@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -42,6 +42,7 @@ type RecTab = 'incoming' | 'outgoing';
     PosterComponent,
     AvatarComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>

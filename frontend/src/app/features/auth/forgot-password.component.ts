@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
@@ -10,6 +10,7 @@ import { errorMessage } from '../../core/utils/http-error';
 @Component({
   selector: 'app-forgot-password',
   imports: [FormsModule, RouterLink, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <h1 class="page-title">{{ 'auth.forgotPassword.title' | translate }}</h1>
     <p class="page-subtitle">{{ 'auth.forgotPassword.subtitle' | translate }}</p>

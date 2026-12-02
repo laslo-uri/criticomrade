@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -50,6 +50,7 @@ type ProfileTab = 'reviews' | 'watched' | 'watchlist' | 'followers' | 'following
     LucidePenLine,
     LucideClock,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (user(); as person) {
       <section class="flex flex-col gap-5 sm:flex-row sm:items-end">
@@ -119,7 +120,7 @@ type ProfileTab = 'reviews' | 'watched' | 'watchlist' | 'followers' | 'following
           <div class="grid grid-cols-3 gap-3 sm:grid-cols-6">
             @for (review of recent(); track review.id) {
               <a [routerLink]="link(review).commands" [queryParams]="link(review).queryParams" class="group block">
-                <app-poster class="aspect-[2/3] overflow-hidden rounded-[4px] shadow-poster ring-brass/70 transition group-hover:ring-2" [title]="review.movie?.title ?? ''" [src]="review.movie?.posterApiLink" [mediaType]="review.movie?.mediaType" [year]="review.movie?.year" />
+                <app-poster class="aspect-[2/3] overflow-hidden rounded-[4px] shadow-poster ring-brass/70 transition group-hover:ring-2" [title]="review.movie?.title ?? ''" [src]="$safeNavigationMigration(review.movie?.posterApiLink)" [mediaType]="$safeNavigationMigration(review.movie?.mediaType)" [year]="$safeNavigationMigration(review.movie?.year)" />
                 @if (review.rating) {
                   <app-star-rating class="mt-1.5" [value]="review.rating" [size]="11" />
                 }

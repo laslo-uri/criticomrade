@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { User } from '../../../core/models/user.model';
 import { AvatarComponent } from '../avatar/avatar.component';
@@ -7,6 +7,7 @@ import { AvatarComponent } from '../avatar/avatar.component';
 @Component({
   selector: 'app-user-row',
   imports: [RouterLink, AvatarComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="flex items-center gap-3 py-3">
       <a [routerLink]="['/profile', user().username]" class="flex min-w-0 flex-1 items-center gap-3 rounded-lg">

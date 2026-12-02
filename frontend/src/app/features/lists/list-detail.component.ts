@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -38,6 +38,7 @@ import { errorMessage } from '../../core/utils/http-error';
     EmptyStateComponent,
     PosterComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <a routerLink="/lists" class="btn-ghost btn-sm -ml-3 mb-4"><svg lucideArrowLeft [size]="16" /> {{ 'lists.title' | translate }}</a>
 

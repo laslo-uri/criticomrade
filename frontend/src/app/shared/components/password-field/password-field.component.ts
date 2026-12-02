@@ -1,4 +1,4 @@
-import { Component, forwardRef, inject, input, signal } from '@angular/core';
+import { Component, forwardRef, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LucideEye, LucideEyeOff } from '@lucide/angular';
 import { TranslationService } from '../../../core/services/translation.service';
@@ -32,6 +32,7 @@ import { TranslationService } from '../../../core/services/translation.service';
       </button>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PasswordFieldComponent), multi: true }],
 })
 export class PasswordFieldComponent implements ControlValueAccessor {

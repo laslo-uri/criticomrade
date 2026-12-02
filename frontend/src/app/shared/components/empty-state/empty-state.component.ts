@@ -1,8 +1,9 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 
 /** Empty screens say what to do next. Put an icon in [emptyIcon] and actions as content. */
 @Component({
   selector: 'app-empty-state',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="empty-state-box">
       <div class="empty-state-icon"><ng-content select="[emptyIcon]" /></div>

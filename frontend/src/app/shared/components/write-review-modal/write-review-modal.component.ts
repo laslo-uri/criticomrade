@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of, catchError } from 'rxjs';
@@ -20,6 +20,7 @@ const TYPES: MediaType[] = ['FILM', 'SHOW', 'BOOK', 'ALBUM'];
 @Component({
   selector: 'app-write-review-modal',
   imports: [FormsModule, TranslatePipe, ModalComponent, StarRatingComponent, PosterComponent, LucideSearch],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-modal [open]="open()" [title]="'reviewModal.title' | translate" (closed)="close()">
       @if (!selected()) {

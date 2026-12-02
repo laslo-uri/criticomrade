@@ -8,6 +8,7 @@ import {
   OnInit,
   signal,
   viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -37,6 +38,7 @@ const PAGE_SIZE = 10;
     ReviewCardComponent,
     EmptyStateComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>

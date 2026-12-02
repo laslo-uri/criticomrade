@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { LucideBell, LucideCheck } from '@lucide/angular';
 import { FollowService } from '../../core/services/follow.service';
@@ -17,6 +17,7 @@ import { TimeAgoPipe } from '../../core/pipes/time-ago.pipe';
 @Component({
   selector: 'app-notifications',
   imports: [TranslatePipe, TimeAgoPipe, LucideBell, LucideCheck, EmptyStateComponent, AvatarComponent, UserRowComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>
@@ -59,7 +60,7 @@ import { TimeAgoPipe } from '../../core/pipes/time-ago.pipe';
         @for (n of items(); track n.id) {
           <li>
             <button type="button" class="flex w-full items-start gap-3.5 rounded-lg px-2 py-3.5 text-left transition hover:bg-surface" (click)="open(n)">
-              <app-avatar [name]="n.actor?.username ?? '?'" [url]="n.actor?.avatarUrl" [size]="40" />
+              <app-avatar [name]="n.actor?.username ?? '?'" [url]="$safeNavigationMigration(n.actor?.avatarUrl)" [size]="40" />
               <span class="min-w-0 flex-1">
                 <span class="block leading-snug" [class.font-semibold]="!n.read" [class.text-muted]="n.read">{{ n.message }}</span>
                 <span class="mt-0.5 block text-[13px] text-muted">{{ n.createdAt | timeAgo }}</span>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LucideCircleAlert, LucideCircleCheck, LucideInfo, LucideX } from '@lucide/angular';
 import { ToastService } from '../../../core/services/toast.service';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
@@ -6,6 +6,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 @Component({
   selector: 'app-toast',
   imports: [LucideCircleCheck, LucideCircleAlert, LucideInfo, LucideX, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       class="pointer-events-none fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5rem)] z-[100] flex flex-col items-center gap-2 sm:inset-x-auto sm:right-5 sm:items-end md:bottom-5"

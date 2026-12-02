@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideStar } from '@lucide/angular';
 import { MediaItem } from '../../../core/models/media-item.model';
@@ -9,6 +9,7 @@ import { PosterComponent } from '../poster/poster.component';
 @Component({
   selector: 'app-media-card',
   imports: [RouterLink, DecimalPipe, PosterComponent, LucideStar],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <a
       [routerLink]="link().commands"

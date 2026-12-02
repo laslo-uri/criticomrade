@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -57,6 +57,7 @@ type SortMode = 'recent' | 'liked';
     StarRatingComponent,
     ModalComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (item(); as media) {
       <article>

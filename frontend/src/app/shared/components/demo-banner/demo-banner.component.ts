@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { LucideX } from '@lucide/angular';
 import { RuntimeService } from '../../../core/services/runtime.service';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
@@ -10,6 +10,7 @@ const DISMISS_KEY = 'criticomrade_demo_banner_dismissed';
 @Component({
   selector: 'app-demo-banner',
   imports: [TranslatePipe, LucideX],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (runtime.anyDemo() && !dismissed()) {
       <div class="relative z-50 bg-brass text-ink [--c-focus:var(--c-ink)]" role="region" [attr.aria-label]="'demo.badge' | translate">

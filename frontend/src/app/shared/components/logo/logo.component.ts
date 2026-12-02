@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 export type LogoVariant = 'nav' | 'hero' | 'mark';
@@ -10,6 +10,7 @@ export type LogoVariant = 'nav' | 'hero' | 'mark';
 @Component({
   selector: 'app-logo',
   imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <a
       [routerLink]="link()"

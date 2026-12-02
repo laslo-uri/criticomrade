@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MediaType } from '../../../core/models/media-item.model';
 
 interface Palette {
@@ -139,6 +139,7 @@ function wrap(title: string, max: number): string[] {
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: { class: 'block' },
 })
 export class PosterComponent {

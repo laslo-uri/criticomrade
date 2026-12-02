@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { forkJoin, of, catchError } from 'rxjs';
 import { LucideBookOpen, LucideSwords, LucideUsers } from '@lucide/angular';
@@ -39,6 +39,7 @@ import { DEMO_PASSWORD, DEMO_USERNAME } from '../../core/demo/demo-seed';
     LucideUsers,
     LucideSwords,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-skip-link />
     <app-demo-banner />

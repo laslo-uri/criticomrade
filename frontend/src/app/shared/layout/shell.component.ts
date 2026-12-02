@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject } from '@angular/core';
+import { Component, DestroyRef, effect, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -27,6 +27,7 @@ import { UiService } from '../../core/services/ui.service';
     FooterComponent,
     SkipLinkComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-skip-link />
     <app-demo-banner />

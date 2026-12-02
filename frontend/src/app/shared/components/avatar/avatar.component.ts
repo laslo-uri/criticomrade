@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, signal, ChangeDetectionStrategy } from '@angular/core';
 
 const PALETTE = ['#C8262A', '#F2A93B', '#2E4057', '#5E6B3A', '#7A3B57', '#B4562F'];
 const DARK_TEXT = new Set(['#F2A93B']);
@@ -22,6 +22,7 @@ const DARK_TEXT = new Set(['#F2A93B']);
       }
     </span>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: { class: 'inline-flex shrink-0' },
 })
 export class AvatarComponent {

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { LucideBookmark, LucidePenLine, LucideX } from '@lucide/angular';
@@ -15,6 +15,7 @@ import { MEDIA_TYPE_KEYS } from '../../core/utils/media-link';
 @Component({
   selector: 'app-watchlist',
   imports: [RouterLink, TranslatePipe, LucideBookmark, LucideX, LucidePenLine, MediaCardComponent, EmptyStateComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>

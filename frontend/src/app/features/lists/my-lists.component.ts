@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LucideLibrary, LucideLock, LucidePlus } from '@lucide/angular';
@@ -16,6 +16,7 @@ import { errorMessage } from '../../core/utils/http-error';
 @Component({
   selector: 'app-my-lists',
   imports: [RouterLink, FormsModule, TranslatePipe, TimeAgoPipe, LucideLibrary, LucidePlus, LucideLock, EmptyStateComponent, ModalComponent, PosterComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>

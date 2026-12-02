@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { LucideBookOpen, LucideRotateCcw } from '@lucide/angular';
@@ -22,6 +22,7 @@ interface MonthGroup {
 @Component({
   selector: 'app-diary',
   imports: [RouterLink, TranslatePipe, LucideBookOpen, LucideRotateCcw, EmptyStateComponent, StarRatingComponent, PosterComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>
@@ -54,12 +55,12 @@ interface MonthGroup {
                   <span class="mt-0.5 block text-[11px] text-muted">{{ entry.weekday }}</span>
                 </div>
                 <a [routerLink]="link(entry.review).commands" [queryParams]="link(entry.review).queryParams" class="block" tabindex="-1" aria-hidden="true">
-                  <app-poster class="aspect-[2/3] overflow-hidden rounded-[3px]" [title]="entry.review.movie?.title ?? ''" [src]="entry.review.movie?.posterApiLink" [mediaType]="entry.review.movie?.mediaType" />
+                  <app-poster class="aspect-[2/3] overflow-hidden rounded-[3px]" [title]="entry.review.movie?.title ?? ''" [src]="$safeNavigationMigration(entry.review.movie?.posterApiLink)" [mediaType]="$safeNavigationMigration(entry.review.movie?.mediaType)" />
                 </a>
                 <div class="min-w-0">
                   <a [routerLink]="link(entry.review).commands" [queryParams]="link(entry.review).queryParams" class="block truncate font-semibold hover:text-accent-ink">{{ entry.review.movie?.title }}</a>
                   <p class="flex items-center gap-2 text-[13px] text-muted">
-                    <span>{{ typeKey(entry.review.movie?.mediaType) | translate }}@if (entry.review.movie?.year) {, {{ entry.review.movie?.year }}}</span>
+                    <span>{{ typeKey($safeNavigationMigration(entry.review.movie?.mediaType)) | translate }}@if (entry.review.movie?.year) {, {{ entry.review.movie?.year }}}</span>
                     @if (entry.review.seenBefore) { <svg lucideRotateCcw [size]="12" [attr.aria-label]="'review.rewatch' | translate" /> }
                   </p>
                   <div class="mt-1 sm:hidden">

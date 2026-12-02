@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, effect, inject, input, output, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, effect, inject, input, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { LucideX } from '@lucide/angular';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 
@@ -9,6 +9,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 @Component({
   selector: 'app-modal',
   imports: [LucideX, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <dialog
       #dialog

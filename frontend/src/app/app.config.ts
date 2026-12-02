@@ -11,7 +11,7 @@ import {
   withViewTransitions,
   TitleStrategy,
 } from '@angular/router';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 
 import { routes } from './app.routes';
@@ -47,7 +47,7 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions({ skipInitialTransition: true })
     ),
     // authInterceptor runs first so the demo backend sees the bearer token.
-    provideHttpClient(withInterceptors([authInterceptor, demoInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([authInterceptor, demoInterceptor])),
     appIconsProvider,
     { provide: TitleStrategy, useExisting: AppTitleStrategy },
     provideAppInitializer(bootstrap),

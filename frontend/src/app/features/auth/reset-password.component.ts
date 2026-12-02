@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
@@ -13,6 +13,7 @@ import { DEMO_RESET_CODE } from '../../core/demo/demo-seed';
 @Component({
   selector: 'app-reset-password',
   imports: [FormsModule, RouterLink, TranslatePipe, PasswordFieldComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <h1 class="page-title">{{ 'auth.resetPassword.title' | translate }}</h1>
     <p class="page-subtitle">{{ 'auth.resetPassword.subtitle' | translate }}</p>

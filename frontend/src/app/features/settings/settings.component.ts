@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LucideLogOut, LucideMoon, LucideRotateCcw, LucideSun } from '@lucide/angular';
@@ -16,6 +16,7 @@ import { errorMessage } from '../../core/utils/http-error';
 @Component({
   selector: 'app-settings',
   imports: [ReactiveFormsModule, TranslatePipe, LucideMoon, LucideSun, LucideLogOut, LucideRotateCcw, AvatarComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header class="page-header">
       <div>
@@ -29,7 +30,7 @@ import { errorMessage } from '../../core/utils/http-error';
         <h2 id="s-profile" class="section-title mb-5">{{ 'settings.profileTitle' | translate }}</h2>
         <form class="space-y-5" [formGroup]="form" (ngSubmit)="save()">
           <div class="flex items-center gap-4">
-            <app-avatar [name]="auth.currentUser()?.username" [url]="form.controls.avatarUrl.value" [size]="64" />
+            <app-avatar [name]="$safeNavigationMigration(auth.currentUser()?.username)" [url]="form.controls.avatarUrl.value" [size]="64" />
             <label class="block flex-1">
               <span class="field-label">{{ 'settings.avatarUrl' | translate }}</span>
               <input type="url" class="input-field" formControlName="avatarUrl" placeholder="https://" />

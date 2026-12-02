@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
 import { ToastComponent } from '../../shared/components/toast/toast.component';
@@ -12,6 +12,7 @@ import { ThemeService } from '../../core/services/theme.service';
 @Component({
   selector: 'app-auth-layout',
   imports: [RouterOutlet, RouterLink, LogoComponent, ToastComponent, DemoBannerComponent, PosterComponent, SkipLinkComponent, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-skip-link />
     <app-demo-banner />

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { TasteProfile } from '../../../core/services/taste.service';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 import { MEDIA_TYPE_KEYS } from '../../../core/utils/media-link';
@@ -8,6 +8,7 @@ import { MediaType } from '../../../core/models/media-item.model';
 @Component({
   selector: 'app-taste-profile',
   imports: [TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (profile(); as taste) {
       <section class="card" [attr.aria-label]="'profile.tasteTitle' | translate">

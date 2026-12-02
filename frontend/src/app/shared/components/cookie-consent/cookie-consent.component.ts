@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, effect, inject, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, effect, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 import { ConsentService } from '../../../core/services/consent.service';
 
@@ -10,6 +10,7 @@ import { ConsentService } from '../../../core/services/consent.service';
   selector: 'app-cookie-consent',
   imports: [TranslatePipe],
   host: { '(document:keydown.escape)': 'onEscape()' },
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (consent.enabled && consent.open()) {
       <section

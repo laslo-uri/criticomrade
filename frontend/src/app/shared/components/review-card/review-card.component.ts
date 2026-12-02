@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import {
@@ -46,6 +46,7 @@ interface CommentView extends Comment {
     PosterComponent,
     AvatarComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <article class="flex gap-4" [class]="boxed() ? 'card' : 'border-b border-border/60 py-5 first:pt-1 last:border-b-0'" [attr.aria-label]="ariaLabel()">
       @if (showMedia() && review().movie; as media) {

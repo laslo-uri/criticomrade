@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { ModalComponent } from '../modal/modal.component';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 import { LocalDatePipe } from '../../../core/pipes/local-date.pipe';
@@ -8,6 +8,7 @@ import { RuntimeService } from '../../../core/services/runtime.service';
 @Component({
   selector: 'app-about-modal',
   imports: [ModalComponent, TranslatePipe, LocalDatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-modal [open]="open()" [title]="'about.title' | translate" panelClass="sm:max-w-sm" (closed)="closed.emit()">
       <div class="space-y-4 text-sm">
